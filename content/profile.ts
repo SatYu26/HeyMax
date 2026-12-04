@@ -122,13 +122,16 @@ export const autopilot = {
     { state: "Backlog", note: "Ambiguous idea: \"we need another engineer\"." },
     {
       state: "In Planning",
-      note: "Plan drafted (this site). Waiting for human sign-off, the most consequential moment in the pipeline.",
+      note: "Plan drafted (this site) and signed off by a human, the most consequential moment in the pipeline.",
     },
-    { state: "In Coding", note: "Owns the PR through review until merge." },
-    { state: "In Testing", note: "Checked against staging, screenshots and all." },
+    { state: "In Coding", note: "Earlier rounds done. Owned the PR through review." },
+    {
+      state: "In Testing",
+      note: "Final round: checked against staging by the people who'd work with it.",
+    },
     { state: "Verified", note: "Reflection: write down what's worth not repeating." },
   ],
-  current: "In Planning",
+  current: "In Testing",
 };
 
 export const confession = {
