@@ -10,6 +10,38 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-max-50: #f8f9ff;
+  --color-max-100: #f0f4ff;
+  --color-max-200: #e5e8ff;
+  --color-max-lilac: #f4eaff;
+  --color-max-400: #a66dff;
+  --color-max-500: #5046c5;
+  --color-max-600: #3a3294;
+  --color-max-900: #221d59;
+  --color-max-950: #130739;
+  --color-max-sun: #f59b00;
+  --color-max-sun-light: #ffcb77;
+}
+
+.bg-max-hero {
+  background:
+    radial-gradient(120% 90% at 15% 100%, #96adff33 0%, #fff0 70%),
+    radial-gradient(70% 60% at 90% 0%, #ede6fb 0%, #f8f9ff 100%);
+}
+
+.bg-max-pastel {
+  background: linear-gradient(90deg, #e6efff 0%, #f4eaff 100%);
+}
+
+.bg-max-brand {
+  background: linear-gradient(90deg, #a66dff 0%, #5046c5 100%);
+}
+
+.text-max-gradient {
+  background: linear-gradient(90deg, #a66dff 0%, #5046c5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 html {

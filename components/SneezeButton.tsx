@@ -39,7 +39,7 @@ export function SneezeButton() {
         <button
           type="button"
           onClick={sneeze}
-          className="rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 active:scale-95"
+          className="bg-max-brand rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-max-400/30 transition hover:brightness-110 active:scale-95"
         >
           Achoo! 🤧
         </button>
@@ -47,15 +47,15 @@ export function SneezeButton() {
           <span
             key={b.id}
             aria-hidden
-            className="sneeze-mile pointer-events-none absolute left-1/2 top-0 whitespace-nowrap text-sm font-semibold text-indigo-600"
+            className="sneeze-mile pointer-events-none absolute left-1/2 top-0 whitespace-nowrap text-sm font-semibold text-max-sun-light"
             style={{ "--dx": `${b.dx}px` } as React.CSSProperties}
           >
             +{b.miles} ✈
           </span>
         ))}
       </div>
-      <p className="text-sm text-slate-600" aria-live="polite">
-        <span className="font-semibold text-slate-900">
+      <p className="text-sm text-max-200/80" aria-live="polite">
+        <span className="font-semibold text-white">
           {total.toLocaleString()} Max Miles
         </span>{" "}
         sneezed (sadly non-transferable). {remark(total)}
