@@ -7,8 +7,12 @@ type Burst = { id: number; dx: number; miles: number };
 function remark(total: number) {
   if (total === 0) return "Go on. Nobody's watching.";
   if (total < 50) return "Bless you.";
-  if (total < 200) return "Strong sneeze. Ledger entries written, balances reconciled.";
-  if (total < 500) return "Idempotency key accepted. You're still getting miles, though.";
+  if (total < 200)
+    return "Strong sneeze. Ledger entries written, balances reconciled.";
+  if (total < 500)
+    return "Idempotency key accepted. You're still getting miles, though.";
+  if (total < 800)
+    return "Pattern seen in 3+ separate sneezes: candidate for promotion. A human still decides.";
   return "Okay, you found the easter egg. Back to the system designs?";
 }
 

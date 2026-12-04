@@ -42,16 +42,107 @@ export const fit = [
   },
 ];
 
+export const homework = {
+  intro:
+    "Before this conversation I read the MaxOS series, the open-source spec and First time CTO. These are the ideas I'd bring into the job, and where they already show up in my work.",
+  notes: [
+    {
+      source: "First time CTO, Part 1",
+      quote: "Momentum > Perfection.",
+      takeaway:
+        "Pick the familiar tool, write down the assumptions behind it, and revisit them when they're proven wrong. Every design here has its assumptions labelled as assumptions.",
+    },
+    {
+      source: "First time CTO, Part 2",
+      quote: "I would pick Postgres from day one.",
+      takeaway:
+        "Noted, and agreed. ANQ and the flight-booking platform keep money and seats in PostgreSQL. AlphaTribe uses MongoDB, and its trade-off table already says Postgres wins once billing grows.",
+    },
+    {
+      source: "MaxOS, Part 2",
+      quote: "Every system you build is a system you maintain.",
+      takeaway:
+        "The first question in a design review is what we can avoid building. The second is what the smallest working version looks like.",
+    },
+    {
+      source: "MaxOS, Part 4",
+      quote: "30+ services, two tools.",
+      takeaway:
+        "One chokepoint for credentials, audit and rate limits. Same reason every Koshex and Mudrex call at ANQ goes through one connector layer with a log for each call. The Google Docs incident is now my favourite argument for it.",
+    },
+    {
+      source: "MaxOS, Part 5",
+      quote: "Parts of your system end up being opinions rather than guarantees.",
+      takeaway:
+        "In AlphaTribe, LLM output is treated as an opinion: retries, a fallback provider, documents skipped when they aren't worth the cost, and the cost of every call logged.",
+    },
+    {
+      source: "The 18,000-line post",
+      quote: "Is this worth it, given how often this actually happens?",
+      takeaway:
+        "So I re-reviewed my own designs at HeyMax scale. The verdicts are just below.",
+    },
+  ],
+};
+
+export const worthIt = [
+  {
+    mechanism: "Outbox relay + Redis queue + dead-letter queue",
+    project: "ANQ Rewards",
+    verdict: "Trim",
+    reason:
+      "At ~2 allocations a second, a Postgres outbox table polled by a worker (FOR UPDATE SKIP LOCKED) is enough. A status column plus an alert does the dead-letter job. I'd add the separate queue when the backlog is measured, not imagined.",
+  },
+  {
+    mechanism: "Freeze money movement when a ledger invariant breaks",
+    project: "ANQ Custody",
+    verdict: "Keep",
+    reason:
+      "Wrong money is expensive and hard to undo, and a frozen account is cheap to unfreeze. It's the same asymmetry as keeping a human in charge of promoting learnings.",
+  },
+  {
+    mechanism: "Two-channel OTP + 24-hour cool-down on crypto withdrawals",
+    project: "ANQ Custody",
+    verdict: "Depends",
+    reason:
+      "I'd ask for the fraud and support-ticket numbers first. If fraud is rare, the cool-down costs every honest user and protects almost no one.",
+  },
+  {
+    mechanism: "Pre-computed one-stop routes in Redis",
+    project: "Flight booking",
+    verdict: "Keep",
+    reason:
+      "At ~100 searches per booking, the cache pays for itself. At low traffic I'd compute routes on request and delete the Route Builder.",
+  },
+];
+
+export const autopilot = {
+  ticket: "HEY-2026 · Hire a hands-on senior engineer",
+  columns: [
+    { state: "Backlog", note: "Ambiguous idea: \"we need another engineer\"." },
+    {
+      state: "In Planning",
+      note: "Plan drafted (this site). Waiting for human sign-off, the most consequential moment in the pipeline.",
+    },
+    { state: "In Coding", note: "Owns the PR through review until merge." },
+    { state: "In Testing", note: "Checked against staging, screenshots and all." },
+    { state: "Verified", note: "Reflection: write down what's worth not repeating." },
+  ],
+  current: "In Planning",
+};
+
 export const confession = {
   title: "Yes, I built a website for one interview",
   lines: [
     "I know. A few slides would have done the job, and a whole website for one conversation is a little extra. Possibly cringe. I made peace with that somewhere around the third Mermaid diagram.",
-    "But I hear you throw warm bodies at problems, so I wanted to show up as a reasonably warm, slightly over-prepared one. This is what commitment looks like when it's written in TypeScript.",
+    "But code is cheap now, and I'd rather show my trade-offs than describe them. I'm also aware of the irony of over-building something for a team that values knowing when not to build. This is what commitment looks like when it's written in TypeScript.",
   ],
   facts: [
     "No bird strikes or CrowdStrikes happened during the making of this site.",
     "Built with an AI coding agent as my pair programmer, which felt right for a role that asks for exactly that.",
     "Every diagram zooms, in case you want to go down the rabbit hole.",
+    "Database used by this site: none. If it ever needs one, it's Postgres from day one.",
+    "No product for parents matching their kids' playmates was pitched in the making of this site.",
     "Max Miles issued by this website: zero. Unless you sneeze ↓",
   ],
 };
